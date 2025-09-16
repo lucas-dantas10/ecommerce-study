@@ -1,0 +1,15 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: order_service
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: "guest"
+    password: "guest"
+    listener:
+      direct:
+        acknowledge-mode: auto
+        default-requeue-rejected: false
