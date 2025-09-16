@@ -7,6 +7,7 @@
 	<version>0.0.1-SNAPSHOT</version>
 	<name>ecommerce</name>
 	<description>ecommerce</description>
+	<packaging>pom</packaging>
 
 	<modules>
 		<module>order_service</module>
@@ -36,7 +37,7 @@
 			<dependency>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-dependencies</artifactId>
-				<version>3.2.5</version>
+				<version>3.5.5</version>
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
@@ -49,7 +50,7 @@
 				<plugin>
 					<groupId>org.springframework.boot</groupId>
 					<artifactId>spring-boot-maven-plugin</artifactId>
-					<version>3.2.5</version>
+					<version>3.5.5</version>
 				</plugin>
 			</plugins>
 		</pluginManagement>
