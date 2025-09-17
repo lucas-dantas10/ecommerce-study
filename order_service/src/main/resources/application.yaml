@@ -13,3 +13,7 @@ spring:
       direct:
         acknowledge-mode: auto
         default-requeue-rejected: false
+  jackson:
+    date-format: yyyy-MM-dd
+    time-zone: America/Sao_Paulo
+    property-naming-strategy: com.fasterxml.jackson.databind.PropertyNamingStrategies.SnakeCaseStrategy
