@@ -1,0 +1,19 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: payment_service
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: "guest"
+    password: "guest"
+    listener:
+      direct:
+        acknowledge-mode: auto
+        default-requeue-rejected: false
+  jackson:
+    date-format: yyyy-MM-dd
+    time-zone: America/Sao_Paulo
+    property-naming-strategy: com.fasterxml.jackson.databind.PropertyNamingStrategies.SnakeCaseStrategy
