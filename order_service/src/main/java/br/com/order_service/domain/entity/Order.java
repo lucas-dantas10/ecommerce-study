@@ -20,6 +20,14 @@ public class Order {
         items.add(new OrderItem(product, quantity, unitPrice));
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public List<OrderItem> items() {
+        return items;
+    }
+
     public boolean isConfirmed() {
         return isConfirmed;
     }

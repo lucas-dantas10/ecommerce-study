@@ -20,11 +20,23 @@ public class OrderItem {
         this.price = price;
     }
 
+    public Long getId() {
+        return id;
+    }
+
     public double getTotalPrice() {
         return price * quantity;
     }
 
     public String getProduct() {
         return product;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public double getPrice() {
+        return price;
     }
 }

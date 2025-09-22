@@ -1,8 +1,8 @@
 package br.com.order_service.application.ports.outbound.event;
 
-import br.com.order_service.domain.entity.Order;
+import br.com.order_service.infra.adapter.outbound.event.dto.OrderCreaterDto;
 
 public interface ICreateOrderProducer {
 
-    void execute(Order order);
+    void execute(OrderCreaterDto order);
 }

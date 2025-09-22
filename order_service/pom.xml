@@ -72,6 +72,8 @@
                             <artifactId>lombok</artifactId>
                         </path>
                     </annotationProcessorPaths>
+                    <target>21</target>
+                    <source>21</source>
                 </configuration>
             </plugin>
             <plugin>

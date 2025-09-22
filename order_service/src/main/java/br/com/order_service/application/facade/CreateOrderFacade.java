@@ -4,6 +4,7 @@ import br.com.order_service.application.ports.outbound.event.ICreateOrderProduce
 import br.com.order_service.application.usecase.CreateOrderUseCase;
 import br.com.order_service.domain.entity.Order;
 import br.com.order_service.infra.adapter.inbound.rest.dto.OrderRequestDto;
+import br.com.order_service.utils.mapper.OrderCreaterDtoFromOrderMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -12,11 +13,14 @@ import org.springframework.stereotype.Service;
 public class CreateOrderFacade implements CreateOrderUseCase {
 
     private final ICreateOrderProducer createOrderProducer;
+    private final OrderCreaterDtoFromOrderMapper orderCreaterDtoFromOrderMapper;
 
     public void execute(OrderRequestDto orderRequestDto) {
         Order order = new Order();
         order.addIem(orderRequestDto.productName(), orderRequestDto.quantity(), orderRequestDto.unitPrice());
 
-        createOrderProducer.execute(order);
+        createOrderProducer.execute(
+            orderCreaterDtoFromOrderMapper.execute(order)
+        );
     }
 }

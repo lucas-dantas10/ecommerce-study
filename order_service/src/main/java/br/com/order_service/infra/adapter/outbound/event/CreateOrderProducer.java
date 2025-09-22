@@ -1,7 +1,7 @@
 package br.com.order_service.infra.adapter.outbound.event;
 
 import br.com.order_service.application.ports.outbound.event.ICreateOrderProducer;
-import br.com.order_service.domain.entity.Order;
+import br.com.order_service.infra.adapter.outbound.event.dto.OrderCreaterDto;
 import br.com.order_service.infra.configuration.rabbitmq.RabbitMQConfig;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -17,8 +17,8 @@ public class CreateOrderProducer implements ICreateOrderProducer {
 
     private final RabbitTemplate rabbitTemplate;
 
-    public void execute(Order order) {
-        log.info("{} - order created", LocalDateTime.now());
+    public void execute(OrderCreaterDto order) {
+        log.info("{} - order created - {}", LocalDateTime.now(), order);
 
         rabbitTemplate.convertAndSend(
                 RabbitMQConfig.ORDER_CREATED_EXCHANGE,
