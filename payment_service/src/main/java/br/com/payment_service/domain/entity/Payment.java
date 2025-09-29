@@ -14,4 +14,16 @@ public class Payment {
         this.orderId = orderId;
         this.amount = amount;
     }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getOrderId() {
+        return orderId;
+    }
+
+    public double getAmount() {
+        return amount;
+    }
 }

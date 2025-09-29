@@ -1,10 +1,12 @@
-package br.com.payment_service.infra.adapter.outbound.event;
+package br.com.payment_service.infra.adapter.outbound.event.consumer;
 
-import br.com.payment_service.application.ports.outbound.event.IOrderCreatedConsumer;
+import br.com.payment_service.application.ports.outbound.event.consumer.IOrderCreatedConsumer;
+import br.com.payment_service.application.ports.outbound.event.producer.IPaymentApprovedEvent;
 import br.com.payment_service.domain.entity.Payment;
-import br.com.payment_service.infra.adapter.outbound.event.dto.order_created.OrderCreatedDto;
-import br.com.payment_service.infra.adapter.outbound.event.dto.order_created.OrderItemDto;
+import br.com.payment_service.infra.adapter.outbound.event.dto.consumer.order_created.OrderCreatedDto;
+import br.com.payment_service.infra.adapter.outbound.event.dto.consumer.order_created.OrderItemDto;
 import br.com.payment_service.infra.configuration.rabbitmq.RabbitMQConfig;
+import br.com.payment_service.utils.mapper.PaymentApprovedDtoFromPaymentMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
@@ -17,6 +19,9 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 public class OrderCreatedConsumer implements IOrderCreatedConsumer {
 
+    private final IPaymentApprovedEvent paymentApprovedEvent;
+    private final PaymentApprovedDtoFromPaymentMapper paymentApprovedDtoFromPaymentMapper;
+
     @RabbitListener(queues = RabbitMQConfig.ORDER_CREATED_QUEUE)
     public void execute(OrderCreatedDto order) {
         log.info("{} - consumes order created - message {}", LocalDateTime.now(), order);
@@ -28,5 +33,7 @@ public class OrderCreatedConsumer implements IOrderCreatedConsumer {
         }
 
         Payment payment = new Payment(1L, order.id(), totalAmount);
+
+        paymentApprovedEvent.execute(paymentApprovedDtoFromPaymentMapper.execute(payment));
     }
 }

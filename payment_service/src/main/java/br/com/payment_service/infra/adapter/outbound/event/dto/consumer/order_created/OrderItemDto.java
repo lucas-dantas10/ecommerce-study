@@ -1,4 +1,4 @@
-package br.com.payment_service.infra.adapter.outbound.event.dto.order_created;
+package br.com.payment_service.infra.adapter.outbound.event.dto.consumer.order_created;
 
 public record OrderItemDto(
         Long id,
