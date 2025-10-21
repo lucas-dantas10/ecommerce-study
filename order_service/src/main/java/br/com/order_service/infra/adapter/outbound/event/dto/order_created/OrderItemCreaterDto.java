@@ -1,4 +1,4 @@
-package br.com.order_service.infra.adapter.outbound.event.dto;
+package br.com.order_service.infra.adapter.outbound.event.dto.order_created;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;

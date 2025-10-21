@@ -8,6 +8,7 @@ public class OrderItem {
     private double price;
 
     public OrderItem(String product, int quantity, double price) {
+        this.id = Double.doubleToLongBits(Math.random());
         this.product = product;
         this.quantity = quantity;
         this.price = price;

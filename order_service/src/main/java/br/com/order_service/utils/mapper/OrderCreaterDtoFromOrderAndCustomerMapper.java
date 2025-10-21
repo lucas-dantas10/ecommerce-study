@@ -1,17 +1,23 @@
 package br.com.order_service.utils.mapper;
 
+import br.com.order_service.domain.entity.Customer;
 import br.com.order_service.domain.entity.Order;
-import br.com.order_service.infra.adapter.outbound.event.dto.OrderCreaterDto;
-import br.com.order_service.infra.adapter.outbound.event.dto.OrderItemCreaterDto;
+import br.com.order_service.infra.adapter.outbound.event.dto.order_created.CustomerDto;
+import br.com.order_service.infra.adapter.outbound.event.dto.order_created.OrderCreaterDto;
+import br.com.order_service.infra.adapter.outbound.event.dto.order_created.OrderItemCreaterDto;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
 @Component
-public class OrderCreaterDtoFromOrderMapper {
+public class OrderCreaterDtoFromOrderAndCustomerMapper {
 
-    public OrderCreaterDto execute(Order order) {
+    public OrderCreaterDto execute(Order order, Customer customer) {
         OrderCreaterDto orderCreaterDto = new OrderCreaterDto();
+        CustomerDto customerDto = new CustomerDto(
+                customer.getName(),
+                customer.getEmail(),
+                customer.getAddress());
 
         orderCreaterDto.setId(order.getId());
 
@@ -30,6 +36,8 @@ public class OrderCreaterDtoFromOrderMapper {
             .toList();
 
         orderCreaterDto.setItems(items);
+        orderCreaterDto.setCurrency(order.getCurrency());
+        orderCreaterDto.setCustomer(customerDto);
 
         return orderCreaterDto;
     }

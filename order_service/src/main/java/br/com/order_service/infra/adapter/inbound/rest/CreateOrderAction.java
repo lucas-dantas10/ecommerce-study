@@ -1,7 +1,7 @@
 package br.com.order_service.infra.adapter.inbound.rest;
 
 import br.com.order_service.application.usecase.CreateOrderUseCase;
-import br.com.order_service.infra.adapter.inbound.rest.dto.OrderRequestDto;
+import br.com.order_service.infra.adapter.inbound.rest.dto.request.create.CreateOrderRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -18,8 +18,8 @@ public class CreateOrderAction {
     private final CreateOrderUseCase createOrderUseCase;
 
     @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Void> execute(@RequestBody OrderRequestDto orderRequestDto) {
-        createOrderUseCase.execute(orderRequestDto);
+    public ResponseEntity<Void> execute(@RequestBody CreateOrderRequest createOrderRequest) {
+        createOrderUseCase.execute(createOrderRequest);
 
         return ResponseEntity.ok().build();
     }

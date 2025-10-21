@@ -6,14 +6,18 @@ import java.util.List;
 public class Order {
 
     private Long id;
+    private Long customerId;
     private List<OrderItem> items = new ArrayList<>();
+    private String currency;
     private boolean isConfirmed = false;
 
     public Order() {
     }
 
-    public Order(Long id) {
+    public Order(Long id, Long customerId, String currency) {
         this.id = id;
+        this.customerId = customerId;
+        this.currency = currency;
     }
 
     public void addIem(String product, int quantity, double unitPrice) {
@@ -30,5 +34,9 @@ public class Order {
 
     public boolean isConfirmed() {
         return isConfirmed;
+    }
+
+    public String getCurrency() {
+        return currency;
     }
 }
