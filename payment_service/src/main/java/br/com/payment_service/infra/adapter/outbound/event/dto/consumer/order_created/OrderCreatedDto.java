@@ -4,7 +4,11 @@ import java.util.List;
 
 public record OrderCreatedDto(
         Long id,
-        List<OrderItemDto> items,
-        boolean isConfirmed
+        String currency,
+        CustomerDto customer,
+        List<OrderItemDto> items
 ) {
+    public Double getTotalPrice() {
+        return items.stream().mapToDouble(OrderItemDto::getTotal).sum();
+    }
 }

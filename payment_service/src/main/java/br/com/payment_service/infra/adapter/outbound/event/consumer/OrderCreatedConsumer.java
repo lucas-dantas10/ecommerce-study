@@ -26,13 +26,7 @@ public class OrderCreatedConsumer implements IOrderCreatedConsumer {
     public void execute(OrderCreatedDto order) {
         log.info("{} - consumes order created - message {}", LocalDateTime.now(), order);
 
-        double totalAmount = 0;
-
-        for (OrderItemDto item : order.items()) {
-            totalAmount += item.getTotal();
-        }
-
-        Payment payment = new Payment(1L, order.id(), totalAmount);
+        Payment payment = new Payment(1L, order.id(), order.getTotalPrice());
 
         paymentApprovedEvent.execute(paymentApprovedDtoFromPaymentMapper.execute(payment));
     }
