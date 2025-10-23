@@ -28,6 +28,6 @@ public class OrderCreatedConsumer implements IOrderCreatedConsumer {
 
         Payment payment = new Payment(1L, order.id(), order.getTotalPrice());
 
-        paymentApprovedEvent.execute(paymentApprovedDtoFromPaymentMapper.execute(payment));
+        paymentApprovedEvent.execute(paymentApprovedDtoFromPaymentMapper.execute(payment, order.items()));
     }
 }

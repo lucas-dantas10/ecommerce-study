@@ -1,8 +1,10 @@
 package br.com.payment_service.infra.adapter.outbound.event.dto.producer;
 
+import java.util.List;
+
 public record PaymentApprovedDto(
-        Long id,
+        Long paymentId,
         Long orderId,
-        double amount
+        List<ItemDto> items
 ) {
 }
